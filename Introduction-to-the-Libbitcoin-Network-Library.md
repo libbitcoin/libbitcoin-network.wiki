@@ -1,4 +1,3 @@
-# Introduction to the Libbitcoin Network Library
 This article is intended as an initial overview to the p2p networking stack of the Libbitcoin library. We focus on how the various networking classes seed and establish stable in- and outbound peer connections. A closer look on how an application can interface with the `bc::network` stack is provided in subsequent documentation chapters.
 
 ## The P2P networking class
