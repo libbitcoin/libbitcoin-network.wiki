@@ -1,2 +1,2 @@
 ### P2P Network Menu
-* **[Network Introduction](Network-Introduction)**
+* **[Network Introduction](Introduction-to-the-Libbitcoin-Network-Library)**
