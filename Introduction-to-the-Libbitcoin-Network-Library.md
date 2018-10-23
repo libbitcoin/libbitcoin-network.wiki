@@ -43,7 +43,7 @@ private:
 }
 ```
 
-####Network communication through the p2p class
+#### Network communication through the p2p class
 
 Calling `p2p::start()` will initialise the p2p object, and begin the seed session with the goal of acquiring a minimum number of `hosts` addresses to potentially connect with in the subsequent outbound session. `p2p::run()` will begin the ongoing in- and outbound network sessions, each managing its own set of socket connections.
 
@@ -58,7 +58,7 @@ typedef std::function<void(const code&, channel::ptr)> connect_handler;
 ```
 The newly created `channel::ptr` is passed to each separate subscription handler, which allows the handler to perform a channel-specific method call.
 
-####P2P: Parent Class of the Network Stack
+#### P2P: Parent Class of the Network Stack
 
 The p2p class provides a general interface to p2p communications, but also hosts resources used by other networking objects, such as sessions, protocols and channels.
 
