@@ -81,7 +81,6 @@ Starting the p2p object will first initialise manual and seed sessions.
       make_shared<session_type>(p2p)->start();
       // ...
   }
-
   // ...
   void session_type::start()
   {
