@@ -123,7 +123,7 @@ Attaching a protocol to channels follows the lifetime management pattern seen wi
 void protocol_type::start()
 {
     // ...
-    async_messsaging_operation(            
+    async_messaging_operation(            
         std::bind(handler, shared_from_base<protocol_type>(), args...));
     // ...
 }
