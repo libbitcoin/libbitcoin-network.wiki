@@ -100,9 +100,9 @@ int bc::main(int argc, char* argv[])
             .append(std::to_string(message->elements().size()))
             .append(" headers") << std::endl;
 
-        // Note: It is not possible to a message to request further headers
-        // from the peer from this subscription_handler, since no channel
-        // pointer is accessible.
+        // Note: We do not attempt to request further peer headers
+        // from this subscription_handler, since its channel pointer is
+        // not accessible.
 
         return true; // Resubscribe
     };
