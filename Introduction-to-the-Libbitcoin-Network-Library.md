@@ -54,7 +54,7 @@ typedef std::function<void(const code&, channel::ptr)> channel_handler;
 
 The `p2p::subscribe_connection(connect_handler)` method will create a new subscription to each new channel creation event, thereby enabling channel-level access from parent p2p object from the begin of its lifetime. The  connect_handler is a functor with the following signature:
 ```c++
-typedef std::function<void(const code&, channel::ptr)> connect_handler;
+typedef std::function<bool(const code&, channel::ptr)> connect_handler;
 ```
 The newly created `channel::ptr` is passed to each separate subscription handler, which allows the handler to perform a channel-specific method call.
 
@@ -70,7 +70,7 @@ Note that all pending and established socket channels are registered with the p2
 
 It may be apparent now that the p2p object provides a only very high level interface to the underlying connections on the Bitcoin p2p network. Starting and running the p2p object is designed to manage various sessions, as shown below:
 
-![p2p & session objects](files/Network_Introduction/p2p_and_sessions.jpg)
+![p2p & session objects](files/Introduction_to_the_Libbitcoin_Network_Library/p2p_and_sessions.jpg)
 
 Starting the p2p object will first initialise manual and seed sessions.
 
@@ -106,7 +106,7 @@ A closer look at the session types reveals the interface design between sessions
 
 For each successful connection attempt to a seed in `setting::seeds`, the seed session will create a channel and register such with the parent p2p object. The messaging loop on each channel is managed by a single or multiple dedicated protocol objects which are attached. *(Only a single channel is illustrated below, although a given session will manage multiple channels)*.
 
-![seed session](files/Network_Introduction/seed_session.jpg)
+![seed session](files/Introduction_to_the_Libbitcoin_Network_Library/seed_session.jpg)
 
 
 Each new channel is initially only attached to a single `protocol_version` instance. The version protocol(`version`/`verack`) negotiates the highest common version with the remote peer, which is then set in the channel object, which in turn is registered in the parent p2p object.
@@ -144,7 +144,7 @@ The initial version protocol ends after the channel version has been negotiated.
 
 #### Outbound Session
 
-![outbound session](files/Network_Introduction/outbound_session.jpg)
+![outbound session](files/Introduction_to_the_Libbitcoin_Network_Library/outbound_session.jpg)
 
 The `session_outbound` maintains a connection loop which makes a best effort to maintain a number of outbound connections set in `settings::outbound_connections`. The protocols attached to each new channel follows the pattern seen in the seed session, except that the a `protocol_address` (`get_address`/`address`) instance is attached after the version is negotiated.
 
