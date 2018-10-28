@@ -131,7 +131,7 @@ void protocol_type::start()
 void protocol_type::handler()
 {
     // ...
-    next_async_messsaging_operation(            
+    next_async_messaging_operation(            
         std::bind(next_handler, shared_from_base<protocol_type>(), args...));
     // ...
 }
