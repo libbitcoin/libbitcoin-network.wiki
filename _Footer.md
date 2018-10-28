@@ -1,4 +1,4 @@
 [Users](Home) | 
-[Developers](https://github.com/libbitcoin/libbitcoin/blob/version2/README.md) | 
-[License](https://github.com/libbitcoin/libbitcoin/blob/version2/COPYING) | 
+[Developers](https://github.com/libbitcoin/libbitcoin-network/blob/master/README.md) | 
+[License](https://github.com/libbitcoin/libbitcoin-network/blob/master/COPYING) | 
 Copyright © 2011-2018 libbitcoin developers
