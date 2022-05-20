@@ -152,7 +152,7 @@ This is a successor to [BIP150/151](#BIP-150-151), which were withdrawn.
 * Behavior: Versioned protocol change (compatible).
 > The sendaddrv2 message MUST only be sent in response to the version message from a peer and prior to sending the verack message.
 
-This implements an undocumented change to all preceding behavior of the version field, treating the version as bit flags vs. a monotonically-increasing sequence:
+This implements an undocumented change to all preceding behavior of the version field, [treating the version as bit flags](https://github.com/bitcoin/bitcoin/pull/19954) vs. a monotonically-increasing sequence:
 
 ```cpp
 /**
