@@ -1,0 +1,217 @@
+## Background
+Network communication uses protocol versioning to enable backward compatible protocol changes. Backward compatibility is the assurance that older implementations will continue to operate (indefinitely) as these changes occur. This discussion reviews all documented (and some undocumented) protocol changes dating to the creation of the Bitcoin Improvement Proposal ([BIP](https://github.com/bitcoin/bips)) system by [Amir Taaki](https://github.com/bitcoin/bips/blob/master/bip-0001.mediawiki) in 2011.
+
+## History
+### BIP 014
+* [Protocol Version and User Agent](https://github.com/bitcoin/bips/blob/master/bip-0014.mediawiki)
+* Created: 2011-11-10
+* Status: deployed
+* Negotiation: N/A
+* Behavior: Interpretation of an unused version field (compatible).
+> The currently unused sub_version_num field in "version" packets will become the new user-agent string.
+
+### BIP 031
+* [Pong message](https://github.com/bitcoin/bips/blob/master/bip-0031.mediawiki)
+* Created: 2012-04-11
+* Status: deployed
+* Negotiation: version >= 60001
+* Behavior: Versioned protocol change (compatible).
+> Clients must opt-in to the new feature by advertising a protocol version > 60000.
+Clients with older protocol versions are not expected to provide a nonce in the ping
+message and will not be sent a pong.
+
+### BIP 035
+* [mempool message](https://github.com/bitcoin/bips/blob/master/bip-0035.mediawiki)
+* Created: 2012-08-16
+* Status: deployed
+* Negotiation:  version >= 60002
+* Behavior: Versioned protocol change (compatible).
+> Feature discovery is enabled by checking two "version" message attributes:
+Protocol version >= 60002, NODE_NETWORK bit set in nServices
+
+A Later undocumented change was deployed to allow multiple INV messages in response (>=70002).
+
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+
+https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki "Connection Bloom filtering"
+version.relay field: "If missing or true, no change in protocol behaviour occurs."
+[Requires negotiated version >= 70001 as implemented but undocumented until BIP60]
+[Design assumes all above 70001 provide filters (see BIP111 fix)]
+Created: 2012-10-24
+Versioned protocol change, but broken (incompatible, see BIP60 post mortem)
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0060.mediawiki "Fixed Length "version" Message"
+Post mortem on BIP37, clarifies handshake immutability.
+The implementation is problematic because the RelayTransactions flag is an optional part of the version message stream.
+When a node creates an outgoing connection, it will immediately advertise its version. The remote node will respond with its version.
+No futher communication is possible until both peers have exchanged their version.
+Created: 2013-06-16
+Informational (clarification of expected behavior)
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki "Reject P2P message"
+All implementations of the P2P protocol version 70002 and later should support the reject message.
+Adds allowance for multiple INV messages in reply.
+[This has been deprecated (undocumented, though support is not required)].
+Versioned protocol change (compatible).
+Created: 2014-06-18
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0130.mediawiki "sendheaders message"
+Feature discovery is enabled by checking protocol version >= 70012
+Versioned protocol change (compatible).
+Created: 2015-05-08
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki "NODE_BLOOM service bit"
+his BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
+It also bumps the protocol version to allow peers to identify old nodes which allow bloom filtering of the connection despite lacking the new service bit.
+BIP 37 did not specify a service bit for the bloom filter service, thus implicitly assuming that all nodes that serve peers data support it.
+Signaled protocol change (compatible, as support was not required by BIP37).
+Created: 2015-08-20
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0133.mediawiki "feefilter message"
+Feature discovery is enabled by checking protocol version >= 70013
+Versioned protocol change (compatible).
+Created: 2016-02-13
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0150.mediawiki "Peer Authentication"
+https://github.com/bitcoin/bips/blob/master/bip-0151.mediawiki "Peer-to-Peer Communication Encryption" [Withdrawn]
+The encryption handshake MUST happen before any other messages are exchanged between the peers.
+Unversioned protocol change (not compatible, withdrawn, see protocol fix in BIP324).
+Created: 2016-03-23
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0152.mediawiki "Compact Block Relay"
+Nodes SHOULD check for a protocol version of >= 70014 before sending sendcmpct messages.
+Versioned protocol change (compatible, if node does what it "SHOULD").
+Created: 2016-04-27
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki "Client Side Block Filtering"
+https://github.com/bitcoin/bips/blob/master/bip-0158.mediawiki "Compact Block Filters for Light Clients"
+NODE_COMPACT_FILTERS: If enabled, the node MUST respond to all BIP 157 messages for filter type 0x00
+Signaled protocol change (compatible).
+Created: 2017-05-24
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52 "Version 2 P2P..." [BIP324, successor to BIP150/151]
+The encryption handshake MUST happen before any other messages are exchanged between the peers.
+Peers supporting the transport protocol proposed here MUST signal the NODE_P2P_V2 = (1 << 11) service flag
+A peer usually learns an address along with the expected service flags which MAY be used to filter possible outbound peers.
+Peers MAY make outbound connections exclusively [only] to peers supporting NODE_P2P_V2.
+Signaled protocol change (compatible).
+Created: 2019-03-08
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki "Transaction announcements reconciliation"
+https://github.com/bitcoin/bitcoin/pull/21515 [not merged]
+The sendrecon message announces support for the reconciliation protocol. It is expected to be only sent once, and ignored by nodes that don't support it.
+Unversioned protocol change (not compatible, but not merged).
+Created: 2019-09-25
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0155.mediawiki "addrv2 message"
+The sendaddrv2 message MUST only be sent in response to the version message from a peer and prior to sending the verack message.
+```
+/**
+ * A flag that is ORed into the protocol version to designate that addresses
+ * should be serialized in (unserialized from) v2 format (BIP155).
+ * Make sure that this does not collide with any of the values in `version.h`
+ * or with `SERIALIZE_TRANSACTION_NO_WITNESS`.
+ */
+static const int ADDRV2_FORMAT = 0x20000000;
+// Add ADDRV2_FORMAT to the version so that the CNetAddr
+// serialize method produces an address in v2 format.
+s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
+/**
+ * A flag that is ORed into the protocol version to designate that a transaction
+ * should be (un)serialized without witness data.
+ * Make sure that this does not collide with any of the values in `version.h`
+ * or with `ADDRV2_FORMAT`.
+ */
+// Add ADDRV2_FORMAT to the version so that the CNetAddr
+// unserialize method expects an address in v2 format.
+s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
+static const int SERIALIZE_TRANSACTION_NO_WITNESS = 0x40000000;
+// Make sure that none of the values above collide with
+// `SERIALIZE_TRANSACTION_NO_WITNESS` or `ADDRV2_FORMAT`.
+```
+[This is a an undocumented change to all preceding behavior of the version field (flag vs. sequence).]
+Versioned protocol change (compatible).
+Created: 2019-02-27
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0339.mediawiki "WTXID-based transaction relay"
+The protocol version of nodes implementing this BIP must be set to 70016 or higher.
+The wtxidrelay message MUST be sent in response to a version message from a peer whose protocol version is >= 70016 and prior to sending a verack.
+Versioned protocol change (compatible).
+Created: 2020-02-03
+### BIP 0
+* []()
+* Created: 
+* Status: 
+* Negotiation: 
+* Behavior: 
+https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki "Disable transaction relay message"
+The protocol version of nodes implementing this BIP must be set to 70017 or higher.
+If a node sets the transaction relay field in the version message to a peer to false, then the disabletx message MAY also be sent in response to a version message from that peer if the peer's protocol version is >= 70017.
+Nodes with protocol version >= 70017 that do not implement this BIP, and nodes with protocol version < 70017, will continue to remain compatible with implementing software: transactions would not be relayed to peers sending the disabletx message (provided that BIP 37 or BIP 60 has been implemented).
+Versioned protocol change (compatible).
+Created: 2020-09-03
