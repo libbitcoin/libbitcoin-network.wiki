@@ -120,7 +120,7 @@ See draft [BIP324](#BIP-324) for superseding protocol proposal.
 * Behavior: Signaled protocol change (compatible).
 > NODE_COMPACT_FILTERS = (1 << 6): If enabled, the node MUST respond to all BIP 157 messages for filter type 0x00.
 
-### BIP 324 [draft]
+### BIP 324
 * [Version 2 Peer-to-Peer Message Transport Protocol](https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52)
 * Created: 2019-03-08
 * Status: *proposed*
