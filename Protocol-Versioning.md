@@ -30,7 +30,7 @@ message and will not be sent a pong.
 > Feature discovery is enabled by checking two "version" message attributes:
 Protocol version >= 60002, NODE_NETWORK bit set in nServices
 
-A Later undocumented change was deployed to allow multiple INV messages in response (version >=70002).
+A later undocumented change concurrent with the deployment of [BIP61](#BIP-061) allowed multiple INV messages in response (version >=70002).
 
 ### BIP 037
 * [Connection Bloom filtering](https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki)
@@ -40,8 +40,8 @@ A Later undocumented change was deployed to allow multiple INV messages in respo
 * Behavior: Versioned protocol change, but broken (incompatible, see BIP60 post mortem)
 > "If missing or true [version.relay field], no change in protocol behaviour occurs."
 
-The negotiated version was implemented but not documented until BIP60.
-The design assumes peers above version 70001 provide filters, which was later modified by BIP111.
+The negotiated version was implemented but not documented until [BIP60](#BIP-060).
+The design assumes peers above version 70001 provide filters, which was later modified by [BIP111](#BIP-111).
 
 ### BIP 060
 * [Fixed Length "version" Message](https://github.com/bitcoin/bips/blob/master/bip-0060.mediawiki)
@@ -53,7 +53,7 @@ The design assumes peers above version 70001 provide filters, which was later mo
 When a node creates an outgoing connection, it will immediately advertise its version. The remote node will respond with its version.
 No futher [sic] communication is possible until both peers have exchanged their version.
 
-This is a post mortem on BIP37, clarifying handshake immutability.
+This is a post mortem on [BIP37](#BIP-037), clarifying handshake immutability.
 
 ### BIP 061
 * [Reject P2P message](https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki)
@@ -64,7 +64,7 @@ This is a post mortem on BIP37, clarifying handshake immutability.
 > All implementations of the P2P protocol version 70002 and later should support the reject message.
 
 This has been deprecated by various implementations (undocumented, though support is not required).
-An undocumented change was deployed under the same version (70002) to allow multiple INV messages in response to the "mempool" message.
+An undocumented change deployed under the same version (70002) allows multiple "inv" messages in response to the [mempool message](#BIP-035).
 
 ### BIP 130
 * [sendheaders message](https://github.com/bitcoin/bips/blob/master/bip-0130.mediawiki)
@@ -81,7 +81,7 @@ An undocumented change was deployed under the same version (70002) to allow mult
 * Negotiation: version >= (undocumented), service bit NODE_BLOOM
 * Behavior: Versioned protocol change, and service bit (compatible).
 > This BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
-It also bumps the protocol version to allow peers to identify old nodes which allow bloom filtering of the connection despite lacking the new service bit.
+It also *bumps the protocol version* to allow peers to identify old nodes which allow bloom filtering of the connection despite lacking the new service bit.
 
 ### BIP 133
 * [feefilter message](https://github.com/bitcoin/bips/blob/master/bip-0133.mediawiki)
@@ -100,7 +100,7 @@ It also bumps the protocol version to allow peers to identify old nodes which al
 * Behavior: *Unversioned protocol change (not compatible, but withdrawn).*
 > Encryption initialization must happen before sending any other messages to the responding peer (encinit message after a version message must be ignored).
 
-See draft [BIP 324](#BIP-324) for superseding protocol proposal.
+See draft [BIP324](#BIP-324) for superseding protocol proposal.
 
 ### BIP 152
 * [Compact Block Relay](https://github.com/bitcoin/bips/blob/master/bip-0152.mediawiki)
@@ -117,7 +117,7 @@ See draft [BIP 324](#BIP-324) for superseding protocol proposal.
 * Status: deployed
 * Negotiation: service bit NODE_COMPACT_FILTERS
 * Behavior: Signaled protocol change (compatible).
-> If enabled, the node MUST respond to all BIP 157 messages for filter type 0x00.
+> NODE_COMPACT_FILTERS = (1 << 6): If enabled, the node MUST respond to all BIP 157 messages for filter type 0x00.
 
 ### BIP 324 [draft]
 * [Version 2 Peer-to-Peer Message Transport Protocol](https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52)
@@ -130,7 +130,7 @@ Peers supporting the transport protocol proposed here MUST signal the NODE_P2P_V
 A peer usually learns an address along with the expected service flags which MAY be used to filter possible outbound peers.
 Peers MAY make outbound connections exclusively to peers supporting NODE_P2P_V2.
 
-This is a successor to BIP150/151, which were withdrawn.
+This is a successor to [BIP150/151](#BIP-150-151), which were withdrawn.
 
 ### BIP 330
 * [Transaction announcements reconciliation](https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki)
