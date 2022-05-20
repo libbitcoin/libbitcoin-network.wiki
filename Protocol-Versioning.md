@@ -134,7 +134,7 @@ See draft [BIP324](#BIP-324) for superseding protocol proposal.
 
 > Peers MAY make outbound connections exclusively to peers supporting NODE_P2P_V2.
 
-This is a successor to [BIP150/151](#BIP-150-151), which were withdrawn.
+This is a successor to [BIP150/151](#BIP-150151), which were withdrawn.
 
 ### BIP 330
 * [Transaction announcements reconciliation](https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki)
