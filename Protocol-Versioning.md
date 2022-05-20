@@ -29,46 +29,43 @@ message and will not be sent a pong.
 > Feature discovery is enabled by checking two "version" message attributes:
 Protocol version >= 60002, NODE_NETWORK bit set in nServices
 
-A Later undocumented change was deployed to allow multiple INV messages in response (>=70002).
+A Later undocumented change was deployed to allow multiple INV messages in response (version >=70002).
 
-### BIP 0
-* []()
-* Created: 
-* Status: 
-* Negotiation: 
-* Behavior: 
+### BIP 037
+* [Connection Bloom filtering](https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki)
+* Created: 2012-10-24
+* Status: deployed
+* Negotiation: version >= 70001
+* Behavior: Versioned protocol change, but broken (incompatible, see BIP60 post mortem)
+> "If missing or true [version.relay field], no change in protocol behaviour occurs."
 
-https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki "Connection Bloom filtering"
-version.relay field: "If missing or true, no change in protocol behaviour occurs."
-[Requires negotiated version >= 70001 as implemented but undocumented until BIP60]
-[Design assumes all above 70001 provide filters (see BIP111 fix)]
-Created: 2012-10-24
-Versioned protocol change, but broken (incompatible, see BIP60 post mortem)
-### BIP 0
-* []()
-* Created: 
+The negotiated version was implemented but not documented until BIP60.
+The design assumes peers above version 70001 provide filters, which was later modified by BIP111.
+
+### BIP 060
+* [Fixed Length "version" Message](https://github.com/bitcoin/bips/blob/master/bip-0060.mediawiki)
+* Created: 2013-06-16
 * Status: 
-* Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0060.mediawiki "Fixed Length "version" Message"
-Post mortem on BIP37, clarifies handshake immutability.
-The implementation is problematic because the RelayTransactions flag is an optional part of the version message stream.
+* Negotiation: N/A
+* Behavior: N/A (clarification of expected behavior).
+> The implementation is problematic because the [version.relay field] is an optional part of the version message stream.
 When a node creates an outgoing connection, it will immediately advertise its version. The remote node will respond with its version.
-No futher communication is possible until both peers have exchanged their version.
-Created: 2013-06-16
-Informational (clarification of expected behavior)
-### BIP 0
-* []()
-* Created: 
+No futher [sic] communication is possible until both peers have exchanged their version.
+
+This is a post mortem on BIP37, clarifying handshake immutability.
+
+### BIP 061
+* [Reject P2P message](https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki)
+* Created: 2014-06-18
 * Status: 
 * Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki "Reject P2P message"
-All implementations of the P2P protocol version 70002 and later should support the reject message.
+* Behavior: Versioned protocol change (compatible).
+> All implementations of the P2P protocol version 70002 and later should support the reject message.
 Adds allowance for multiple INV messages in reply.
-[This has been deprecated (undocumented, though support is not required)].
-Versioned protocol change (compatible).
-Created: 2014-06-18
+
+This has been deprecated by various implementations (undocumented, though support is not required).
+
+
 ### BIP 0
 * []()
 * Created: 
