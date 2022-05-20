@@ -182,7 +182,6 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 * Behavior: Versioned protocol change (compatible).
 > The protocol version of nodes implementing this BIP must be set to 70016 or higher. The wtxidrelay message MUST be sent in response to a version message from a peer whose protocol version is >= 70016 and prior to sending a verack.
 
-Created: 
 ### BIP 0338
 * [Disable transaction relay message](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
 * Created: 2020-09-03
