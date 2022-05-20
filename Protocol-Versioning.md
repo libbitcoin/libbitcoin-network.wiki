@@ -97,7 +97,7 @@ It also bumps the protocol version to allow peers to identify old nodes which al
 * Created: 2016-03-23
 * Status: *withdrawn*
 * Negotiation: *assumes older peers ignore invalid messages during handshake*
-* Behavior: Unversioned protocol change (not compatible).
+* Behavior: *Unversioned protocol change (not compatible, but withdrawn).*
 > Encryption initialization must happen before sending any other messages to the responding peer (encinit message after a version message must be ignored).
 
 See draft [BIP 324](#BIP-324) for superseding protocol proposal.
@@ -122,7 +122,7 @@ See draft [BIP 324](#BIP-324) for superseding protocol proposal.
 ### BIP 324 [draft]
 * [Version 2 Peer-to-Peer Message Transport Protocol](https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52)
 * Created: 2019-03-08
-* Status: proposed
+* Status: *proposed*
 * Negotiation: service bit NODE_P2P_V2 
 * Behavior: Signaled protocol change (compatible).
 > The encryption handshake MUST happen before any other messages are exchanged between the peers.
@@ -135,9 +135,9 @@ This is a successor to BIP150/151, which were withdrawn.
 ### BIP 330
 * [Transaction announcements reconciliation](https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki)
 * Created: 2019-09-25
-* Status: proposed
+* Status: *proposed*
 * Negotiation: *assumes older peer ignores invalid messages*
-* Behavior: Unversioned protocol change (not compatible, but [not merged](https://github.com/bitcoin/bitcoin/pull/21515)).
+* Behavior: *Unversioned protocol change (not compatible, but [not merged](https://github.com/bitcoin/bitcoin/pull/21515)).*
 > The sendrecon message announces support for the reconciliation protocol. It is expected to be only sent once, and ignored by nodes that don't support it.
 
 ### BIP 155
@@ -198,7 +198,7 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 ### BIP ???
 * [Generic Package Relay](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
 * Created: 2022-04-14
-* Status: proposed
+* Status: *proposed*
 * Negotiation: *assumes older peers ignore invalid messages during handshake*
 * Behavior: *Unversioned protocol change (not compatible, but not deployed).*
 > Package relay is negotiated between two peers during the version handshake. Package relay requires both peers to support wtxid-based relay [version >= 70016] because package transactions are referenced by their wtxid.
