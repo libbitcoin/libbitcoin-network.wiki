@@ -252,8 +252,8 @@ In this case a peer simply sends a message of a type that the other is unaware o
 1. Require an unknown message be accepted at any time.
 2. Require an unknown message be accepted within the handshake.
 
-Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations. These are protocol compatibility breaks. If the protocol MUST allow for arbitrary messaging, there is no need for a handshake. Each protocol can simply negotiate for itself (precisely the approach proposed by [Generic Package Relay](#BIP-???) and [BIP330](#BIP-330) above), either within the handshake, or at any time (respectively).
+Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations. These are protocol compatibility breaks.
 
+If the protocol MUST allow for arbitrary messaging, there is no need for a handshake. Each protocol can simply negotiate for itself (precisely the approach proposed by [Generic Package Relay](#BIP-???) and [BIP330](#BIP-330) above), either within the handshake, or at any time (respectively).
 
-
-
+## TODO
