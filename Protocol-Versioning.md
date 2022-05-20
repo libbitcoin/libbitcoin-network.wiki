@@ -247,12 +247,12 @@ The services advertised by a peer through address relay and/or the handshake. Se
 * NODE_P2P_V2 : Independent of network protocol level.
 
 ### Unversioned
-In this case a peer simply sends a message of a type that the other is unaware of. In this case the handshake is unnecessary. Any message must be allowed, also making it impossible to enforce size constraints given the allowance of unknown message types. These are protocol compatibility breaks. There are two approaches to unversioned protocol above:
+In this case a peer simply sends a message of a type that the other is unaware of. Any message must be allowed, making it impossible to enforce message type, size, or content constraints. There are two approaches to unversioned protocol above:
 
 1. Require an unknown message be accepted at any time.
 2. Require an unknown message be accepted within the handshake.
 
-Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations.
+Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations. These are protocol compatibility breaks. If the protocol MUST allow for arbitrary messaging, there is no need for a handshake. Each protocol can simply negotiate for itself (precisely the approach proposed by [Generic Package Relay](#BIP-???) and [BIP330](#BIP-330) above), either within or at any time (respectively).
 
 
 
