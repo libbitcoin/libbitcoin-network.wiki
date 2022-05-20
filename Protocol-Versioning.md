@@ -1,5 +1,5 @@
 ## Background
-Network communication uses protocol versioning to enable backward compatible protocol changes. Backward compatibility is the assurance that older implementations will continue to operate (indefinitely) as these changes occur. This investigation reviews all documented (and some undocumented) protocol changes dating to the creation of the Bitcoin Improvement Proposal ([BIP](https://github.com/bitcoin/bips)) system by Amir Taaki [in 2011](https://github.com/bitcoin/bips/blob/master/bip-0001.mediawiki).
+Network communication uses protocol versioning to enable backward compatible protocol changes. Backward compatibility is the assurance that older implementations will continue to operate (indefinitely) as these changes occur. This investigation reviews all documented (and some undocumented) protocol changes, which have not been withdrawn or rejected, dating to the creation of the Bitcoin Improvement Proposal ([BIP](https://github.com/bitcoin/bips)) system by Amir Taaki [in 2011](https://github.com/bitcoin/bips/blob/master/bip-0001.mediawiki).
 
 ## History of Protocol Changes
 
@@ -55,6 +55,14 @@ The design assumes peers above version 70001 provide filters, which was later mo
 No futher [sic] communication is possible until both peers have exchanged their version.
 
 This is a post mortem on [BIP37](#BIP-037), clarifying handshake immutability.
+
+### BIP 064
+* [getutxo message](https://github.com/bitcoin/bips/blob/master/bip-0064.mediawiki)
+* Created: 2014-06-10
+* Status: obsolete
+* Negotiation: version >= 70004, service bit NODE_GETUTXO
+* Behavior: Versioned protocol change, and service bit (compatible).
+> Nodes indicate support by advertising a protocol version above 70003 and by setting a new NODE_GETUTXO flag in their nServices field.
 
 ### BIP 061
 * [Reject P2P message](https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki)
@@ -208,3 +216,36 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 > Package relay is negotiated between two peers during the version handshake. Package relay requires both peers to support wtxid-based relay [version >= 70016] because package transactions are referenced by their wtxid.
 
 > During version handshake, nodes should send a "sendpackages" message indicate they support package relay and may request packages.
+
+## Protocol Negotiation
+There are three distinct techniques in the above designs.
+
+### Negotiated Version
+The handshake consists of the initial send of the `version` message followed by the `verack` message. Once a peer has send its version and received a acknowledgement it may start communicating at the negotiated level. There are two distinct treatments of the version value above:
+
+1. Claim a version increment.
+2. Claim an unused bit of the version as a flag.
+
+The version is symmetric. Both ends must support the negotiated protocol. Therefore the negotiated protocol is the intersection of each of these two version treatments.
+
+### Advertised service
+The services advertised by a peer through address relay and/or the handshake. Services exist because of asymmetry. One end may provide a service that the other may not provide.
+
+* NODE_NETWORK : Independent of network protocol level.
+* NODE_COMPACT_FILTERS : Independent of network protocol level.
+* NODE_BLOOM : Requires version >= 70001 (deployed, deprecated).
+* NODE_UTXO : Requires version >= 70004 (obsolete).
+* NODE_WITNESS : Independent of network protocol level.
+* NODE_P2P_V2 : Independent of network protocol level.
+
+### Unversioned
+In this case a peer simply sends a message of a type that the other is unaware of. In this case the handshake is unnecessary. Any message must be allowed, also making it impossible to enforce size constraints given the allowance of unknown message types. These are protocol compatibility breaks. There are two approaches to unversioned protocol above:
+
+1. Require an unknown message be accepted at any time.
+2. Require an unknown message be accepted within the handshake.
+
+Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations. However the reason for versioning is specifically to avoid disconnecting peers that strictly implement the protocol.
+
+
+
+
