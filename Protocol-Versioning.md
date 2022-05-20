@@ -229,7 +229,7 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 There are three distinct techniques in the above designs.
 
 ### Negotiated Version
-The handshake consists of the initial send of the `version` message followed by the `verack` message. Once a peer has send its version and received a acknowledgement it may start communicating at the negotiated level. There are two distinct treatments of the version value above:
+The handshake consists of the initial send of the `version` message followed by the `verack` message. Once a peer has sendt its version and received a acknowledgement it may start communicating at the negotiated level. There are two distinct treatments of the version value above:
 
 1. Claim a version increment.
 2. Claim an unused bit of the version as a flag.
