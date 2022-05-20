@@ -50,7 +50,8 @@ The design assumes peers above version 70001 provide filters, which was later mo
 * Negotiation: N/A
 * Behavior: N/A (clarification of expected behavior).
 > The implementation is problematic because the [version.relay field] is an optional part of the version message stream.
-When a node creates an outgoing connection, it will immediately advertise its version. The remote node will respond with its version.
+
+> When a node creates an outgoing connection, it will immediately advertise its version. The remote node will respond with its version.
 No futher [sic] communication is possible until both peers have exchanged their version.
 
 This is a post mortem on [BIP37](#BIP-037), clarifying handshake immutability.
@@ -126,9 +127,12 @@ See draft [BIP324](#BIP-324) for superseding protocol proposal.
 * Negotiation: service bit NODE_P2P_V2 
 * Behavior: Signaled protocol change (compatible).
 > The encryption handshake MUST happen before any other messages are exchanged between the peers.
-Peers supporting the transport protocol proposed here MUST signal the NODE_P2P_V2 = (1 << 11) service flag
-A peer usually learns an address along with the expected service flags which MAY be used to filter possible outbound peers.
-Peers MAY make outbound connections exclusively to peers supporting NODE_P2P_V2.
+
+> Peers supporting the transport protocol proposed here MUST signal the NODE_P2P_V2 = (1 << 11) service flag.
+
+> A peer usually learns an address along with the expected service flags which MAY be used to filter possible outbound peers.
+
+> Peers MAY make outbound connections exclusively to peers supporting NODE_P2P_V2.
 
 This is a successor to [BIP150/151](#BIP-150-151), which were withdrawn.
 
