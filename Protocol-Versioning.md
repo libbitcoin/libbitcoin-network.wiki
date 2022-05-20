@@ -119,6 +119,14 @@ See draft [BIP324](#BIP-324) for superseding protocol proposal.
 * Behavior: Versioned protocol change (compatible, if node does what it "SHOULD").
 > Nodes SHOULD check for a protocol version of >= 70014 before sending sendcmpct messages.
 
+### BIP 159
+* [NODE_NETWORK_LIMITED service bit](https://github.com/bitcoin/bips/blob/master/bip-0159.mediawiki)
+* Created: 2017-05-11
+* Status: deployed
+* Negotiation: service bit NODE_NETWORK_LIMITED
+* Behavior: Signaled protocol change (compatible).
+> NODE_NETWORK_LIMITED = (1 << 10): If signaled, the peer MUST be capable of serving at least the last 288 blocks (~2 days).
+
 ### BIP 157/158
 * [Client Side Block Filtering](https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki)
 * [Compact Block Filters for Light Clients](https://github.com/bitcoin/bips/blob/master/bip-0158.mediawiki)
@@ -229,7 +237,7 @@ The handshake consists of the initial send of the `version` message followed by 
 The version is symmetric. Both ends must support the negotiated protocol. Therefore the negotiated protocol is the intersection of each of these two version treatments.
 
 ### Advertised service
-The services advertised by a peer through address relay and/or the handshake. Services exist because of asymmetry. One end may provide a service that the other may not provide.
+The services advertised by a peer through address relay and/or the handshake. Services exist because of asymmetry. One end may provide a service that the other may not provide, independent of the negotiated version.
 
 * NODE_NETWORK : Independent of network protocol level.
 * NODE_COMPACT_FILTERS : Independent of network protocol level.
