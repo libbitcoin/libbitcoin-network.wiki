@@ -96,7 +96,7 @@ It also bumps the protocol version to allow peers to identify old nodes which al
 * [Peer-to-Peer Communication Encryption](https://github.com/bitcoin/bips/blob/master/bip-0151.mediawiki)
 * Created: 2016-03-23
 * Status: *withdrawn*
-* Negotiation: *assumes older peer ignores invalid messages*
+* Negotiation: *assumes older peers ignore invalid messages during handshake*
 * Behavior: Unversioned protocol change (not compatible).
 > Encryption initialization must happen before sending any other messages to the responding peer (encinit message after a version message must be ignored).
 
