@@ -252,7 +252,7 @@ In this case a peer simply sends a message of a type that the other is unaware o
 1. Require an unknown message be accepted at any time.
 2. Require an unknown message be accepted within the handshake.
 
-Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations. However the reason for versioning is specifically to avoid disconnecting peers that strictly implement the protocol.
+Recipient behavior may be to either relaxed (ignore the message) or strict (drop the peer for protocol noncompliance). Both approaches exist in deployed implementations.
 
 
 
