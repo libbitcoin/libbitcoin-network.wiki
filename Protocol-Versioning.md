@@ -62,9 +62,9 @@ This is a post mortem on BIP37, clarifying handshake immutability.
 * Negotiation: version >= 70002
 * Behavior: Versioned protocol change (compatible).
 > All implementations of the P2P protocol version 70002 and later should support the reject message.
-Adds allowance for multiple INV messages in reply.
 
 This has been deprecated by various implementations (undocumented, though support is not required).
+An undocumented change was deployed under the same version (70002) to allow multiple INV messages in response to the "mempool" message.
 
 ### BIP 130
 * [sendheaders message](https://github.com/bitcoin/bips/blob/master/bip-0130.mediawiki)
@@ -135,8 +135,8 @@ This is a successor to BIP150/151, which were withdrawn.
 ### BIP 330
 * [Transaction announcements reconciliation](https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki)
 * Created: 2019-09-25
-* Status: 
-* Negotiation: 
+* Status: proposed
+* Negotiation: *None*
 * Behavior: Unversioned protocol change (not compatible, but [not merged](https://github.com/bitcoin/bitcoin/pull/21515)).
 > The sendrecon message announces support for the reconciliation protocol. It is expected to be only sent once, and ignored by nodes that don't support it.
 
@@ -144,7 +144,7 @@ This is a successor to BIP150/151, which were withdrawn.
 * [addrv2 message](https://github.com/bitcoin/bips/blob/master/bip-0155.mediawiki)
 * Created: 2019-02-27
 * Status: deployed
-* Negotiation: 
+* Negotiation: version flags: 0x20000000 and 0x40000000
 * Behavior: Versioned protocol change (compatible).
 > The sendaddrv2 message MUST only be sent in response to the version message from a peer and prior to sending the verack message.
 
@@ -183,7 +183,7 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 * Behavior: Versioned protocol change (compatible).
 > The protocol version of nodes implementing this BIP must be set to 70016 or higher. The wtxidrelay message MUST be sent in response to a version message from a peer whose protocol version is >= 70016 and prior to sending a verack.
 
-### BIP 0338
+### BIP 338
 * [Disable transaction relay message](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
 * Created: 2020-09-03
 * Status: deployed
@@ -195,4 +195,12 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 
 > Nodes with protocol version >= 70017 that do not implement this BIP, and nodes with protocol version < 70017, will continue to remain compatible with implementing software: transactions would not be relayed to peers sending the disabletx message (provided that BIP 37 or BIP 60 has been implemented).
 
+### BIP ???
+* [Generic Package Relay](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
+* Created: 2022-04-14
+* Status: proposed
+* Negotiation: *None*
+* Behavior: Unversioned protocol change (not compatible, but not deployed).
+> Package relay is negotiated between two peers during the version handshake. Package relay requires both peers to support wtxid-based relay [version >= 70016] because package transactions are referenced by their wtxid.
 
+> During version handshake, nodes should send a "sendpackages" message indicate they support package relay and may request packages.
