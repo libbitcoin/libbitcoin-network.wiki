@@ -25,7 +25,7 @@ message and will not be sent a pong.
 * [mempool message](https://github.com/bitcoin/bips/blob/master/bip-0035.mediawiki)
 * Created: 2012-08-16
 * Status: deployed
-* Negotiation:  version >= 60002
+* Negotiation: version >= 60002
 * Behavior: Versioned protocol change (compatible).
 > Feature discovery is enabled by checking two "version" message attributes:
 Protocol version >= 60002, NODE_NETWORK bit set in nServices
@@ -95,8 +95,8 @@ It also bumps the protocol version to allow peers to identify old nodes which al
 * [Peer Authentication](https://github.com/bitcoin/bips/blob/master/bip-0150.mediawiki)
 * [Peer-to-Peer Communication Encryption](https://github.com/bitcoin/bips/blob/master/bip-0151.mediawiki)
 * Created: 2016-03-23
-* Status: **withdrawn**
-* Negotiation: proprietary
+* Status: *withdrawn*
+* Negotiation: *assumes older peer ignores invalid messages*
 * Behavior: Unversioned protocol change (not compatible).
 > Encryption initialization must happen before sending any other messages to the responding peer (encinit message after a version message must be ignored).
 
@@ -122,7 +122,7 @@ See draft [BIP 324](#BIP-324) for superseding protocol proposal.
 ### BIP 324 [draft]
 * [Version 2 Peer-to-Peer Message Transport Protocol](https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52)
 * Created: 2019-03-08
-* Status: 
+* Status: proposed
 * Negotiation: service bit NODE_P2P_V2 
 * Behavior: Signaled protocol change (compatible).
 > The encryption handshake MUST happen before any other messages are exchanged between the peers.
@@ -136,7 +136,7 @@ This is a successor to BIP150/151, which were withdrawn.
 * [Transaction announcements reconciliation](https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki)
 * Created: 2019-09-25
 * Status: proposed
-* Negotiation: *None*
+* Negotiation: *assumes older peer ignores invalid messages*
 * Behavior: Unversioned protocol change (not compatible, but [not merged](https://github.com/bitcoin/bitcoin/pull/21515)).
 > The sendrecon message announces support for the reconciliation protocol. It is expected to be only sent once, and ignored by nodes that don't support it.
 
@@ -199,8 +199,8 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 * [Generic Package Relay](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
 * Created: 2022-04-14
 * Status: proposed
-* Negotiation: *None*
-* Behavior: Unversioned protocol change (not compatible, but not deployed).
+* Negotiation: *assumes older peers ignore invalid messages during handshake*
+* Behavior: *Unversioned protocol change (not compatible, but not deployed).*
 > Package relay is negotiated between two peers during the version handshake. Package relay requires both peers to support wtxid-based relay [version >= 70016] because package transactions are referenced by their wtxid.
 
 > During version handshake, nodes should send a "sendpackages" message indicate they support package relay and may request packages.
