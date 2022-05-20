@@ -196,7 +196,7 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 > Nodes with protocol version >= 70017 that do not implement this BIP, and nodes with protocol version < 70017, will continue to remain compatible with implementing software: transactions would not be relayed to peers sending the disabletx message (provided that BIP 37 or BIP 60 has been implemented).
 
 ### BIP ???
-* [Generic Package Relay](https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki)
+* [Generic Package Relay](https://github.com/bitcoin/bips/pull/1324)
 * Created: 2022-04-14
 * Status: *proposed*
 * Negotiation: *assumes older peers ignore invalid messages during handshake*
