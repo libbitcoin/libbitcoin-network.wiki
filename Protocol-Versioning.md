@@ -1,7 +1,7 @@
 ## Background
 Network communication uses protocol versioning to enable backward compatible protocol changes. Backward compatibility is the assurance that older implementations will continue to operate (indefinitely) as these changes occur. This investigation reviews all documented (and some undocumented) protocol changes dating to the creation of the Bitcoin Improvement Proposal ([BIP](https://github.com/bitcoin/bips)) system by Amir Taaki [in 2011](https://github.com/bitcoin/bips/blob/master/bip-0001.mediawiki).
 
-## History
+## History of Protocol Changes
 
 ### BIP 014
 * [Protocol Version and User Agent](https://github.com/bitcoin/bips/blob/master/bip-0014.mediawiki)
