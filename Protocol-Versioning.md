@@ -45,7 +45,7 @@ The design assumes peers above version 70001 provide filters, which was later mo
 ### BIP 060
 * [Fixed Length "version" Message](https://github.com/bitcoin/bips/blob/master/bip-0060.mediawiki)
 * Created: 2013-06-16
-* Status: 
+* Status: version message length still varies due to old implementations
 * Negotiation: N/A
 * Behavior: N/A (clarification of expected behavior).
 > The implementation is problematic because the [version.relay field] is an optional part of the version message stream.
@@ -57,59 +57,51 @@ This is a post mortem on BIP37, clarifying handshake immutability.
 ### BIP 061
 * [Reject P2P message](https://github.com/bitcoin/bips/blob/master/bip-0061.mediawiki)
 * Created: 2014-06-18
-* Status: 
-* Negotiation: 
+* Status: deployed, deprecated
+* Negotiation: version >= 70002
 * Behavior: Versioned protocol change (compatible).
 > All implementations of the P2P protocol version 70002 and later should support the reject message.
 Adds allowance for multiple INV messages in reply.
 
 This has been deprecated by various implementations (undocumented, though support is not required).
 
+### BIP 130
+* [sendheaders message](https://github.com/bitcoin/bips/blob/master/bip-0130.mediawiki)
+* Created: 2015-05-08
+* Status: deployed
+* Negotiation: version >= 70012
+* Behavior: Versioned protocol change (compatible).
+> Feature discovery is enabled by checking protocol version >= 70012.
 
-### BIP 0
-* []()
-* Created: 
-* Status: 
-* Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0130.mediawiki "sendheaders message"
-Feature discovery is enabled by checking protocol version >= 70012
-Versioned protocol change (compatible).
-Created: 2015-05-08
-### BIP 0
-* []()
-* Created: 
-* Status: 
-* Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki "NODE_BLOOM service bit"
-his BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
+### BIP 111
+* [NODE_BLOOM service bit](https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki)
+* Created: 2015-08-20
+* Status: deployed
+* Negotiation: version >= (undocumented), service bit NODE_BLOOM
+* Behavior: Versioned protocol change, and service bit (compatible).
+> This BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
 It also bumps the protocol version to allow peers to identify old nodes which allow bloom filtering of the connection despite lacking the new service bit.
-BIP 37 did not specify a service bit for the bloom filter service, thus implicitly assuming that all nodes that serve peers data support it.
-Signaled protocol change (compatible, as support was not required by BIP37).
-Created: 2015-08-20
-### BIP 0
-* []()
-* Created: 
-* Status: 
-* Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0133.mediawiki "feefilter message"
-Feature discovery is enabled by checking protocol version >= 70013
-Versioned protocol change (compatible).
-Created: 2016-02-13
-### BIP 0
-* []()
-* Created: 
-* Status: 
-* Negotiation: 
-* Behavior: 
-https://github.com/bitcoin/bips/blob/master/bip-0150.mediawiki "Peer Authentication"
-https://github.com/bitcoin/bips/blob/master/bip-0151.mediawiki "Peer-to-Peer Communication Encryption" [Withdrawn]
-The encryption handshake MUST happen before any other messages are exchanged between the peers.
-Unversioned protocol change (not compatible, withdrawn, see protocol fix in BIP324).
-Created: 2016-03-23
-### BIP 0
+
+### BIP 133
+* [feefilter message](https://github.com/bitcoin/bips/blob/master/bip-0133.mediawiki)
+* Created: 2016-02-13
+* Status: deployed
+* Negotiation: version >= 70013
+* Behavior: Versioned protocol change (compatible).
+> Feature discovery is enabled by checking protocol version >= 70013.
+
+### BIP 150/151
+* [Peer Authentication](https://github.com/bitcoin/bips/blob/master/bip-0150.mediawiki)
+* [Peer-to-Peer Communication Encryption](https://github.com/bitcoin/bips/blob/master/bip-0151.mediawiki)
+* Created: 2016-03-23
+* Status: **withdrawn**
+* Negotiation: proprietary
+* Behavior: Unversioned protocol change (not compatible).
+> Encryption initialization must happen before sending any other messages to the responding peer (encinit message after a version message must be ignored).
+
+See draft [BIP 324](BIP-324) for superseding protocol proposal.
+
+### BIP 324
 * []()
 * Created: 
 * Status: 
