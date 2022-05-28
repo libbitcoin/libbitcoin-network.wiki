@@ -87,7 +87,7 @@ An undocumented change deployed under the same version (70002) allows multiple "
 * [NODE_BLOOM service bit](https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki)
 * Created: 2015-08-20
 * Status: deployed
-* Negotiation: version >= [undocumented], service bit NODE_BLOOM
+* Negotiation: version >= 70011, service bit NODE_BLOOM
 * Behavior: Versioned protocol removal, and service bit (incompatible).
 > This BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
 
