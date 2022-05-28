@@ -88,12 +88,14 @@ An undocumented change deployed under the same version (70002) allows multiple "
 * Created: 2015-08-20
 * Status: deployed
 * Negotiation: version >= [undocumented], service bit NODE_BLOOM
-* Behavior: Versioned protocol change, and service bit (compatible).
+* Behavior: Versioned protocol removal, and service bit (incompatible).
 > This BIP extends BIP 37, Connection Bloom filtering, by defining a service bit to allow peers to advertise that they support bloom filters explicitly.
 
 > It also *bumps the protocol version* to allow peers to identify old nodes which allow bloom filtering of the connection despite lacking the new service bit.
 
 > the protocol version is increased from 70002 to 70011
+
+The change is not compatible with nodes at/above version 70001 and below version 70011.
 
 ### BIP 133
 * [feefilter message](https://github.com/bitcoin/bips/blob/master/bip-0133.mediawiki)
