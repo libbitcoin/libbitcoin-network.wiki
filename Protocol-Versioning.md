@@ -244,6 +244,7 @@ The services advertised by a peer through address relay and/or the handshake. Se
 * NODE_BLOOM : Requires version >= 70001 (deployed, deprecated).
 * NODE_UTXO : Requires version >= 70004 (obsolete).
 * NODE_WITNESS : Independent of network protocol level.
+* NODE_NETWORK_LIMITED : Independent of network protocol level.
 * NODE_P2P_V2 : Independent of network protocol level.
 
 ### Unversioned
