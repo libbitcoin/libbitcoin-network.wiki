@@ -37,7 +37,7 @@ A later undocumented change concurrent with the deployment of [BIP61](#BIP-061) 
 * Created: 2012-10-24
 * Status: deployed
 * Negotiation: version >= 70001
-* Behavior: Versioned protocol change, but broken (incompatible, see BIP60 post mortem)
+* Behavior: Versioned protocol change, but broken (not compatible, see BIP60 post mortem)
 > "If missing or true [version.relay field], no change in protocol behaviour occurs."
 
 The negotiated version was implemented but not documented until [BIP60](#BIP-060).
@@ -169,37 +169,10 @@ This is a successor to [BIP150/151](#BIP-150151), which were withdrawn.
 * [addrv2 message](https://github.com/bitcoin/bips/blob/master/bip-0155.mediawiki)
 * Created: 2019-02-27
 * Status: deployed
-* Negotiation: version flags: 0x20000000 and 0x40000000
-* Behavior: Versioned protocol change (compatible).
+* Negotiation: *assumes older peer ignores invalid messages*
+* Behavior: Unversioned protocol change (not compatible).
 > The sendaddrv2 message MUST only be sent in response to the version message from a peer and prior to sending the verack message.
 
-This implements an undocumented change to all preceding behavior of the version field, [treating the version as bit flags](https://github.com/bitcoin/bitcoin/pull/19954) vs. a monotonically-increasing sequence:
-
-```cpp
-/**
- * A flag that is ORed into the protocol version to designate that addresses
- * should be serialized in (unserialized from) v2 format (BIP155).
- * Make sure that this does not collide with any of the values in `version.h`
- * or with `SERIALIZE_TRANSACTION_NO_WITNESS`.
- */
-static const int ADDRV2_FORMAT = 0x20000000;
-
-/**
- * A flag that is ORed into the protocol version to designate that a transaction
- * should be (un)serialized without witness data.
- * Make sure that this does not collide with any of the values in `version.h`
- * or with `ADDRV2_FORMAT`.
- */
-static const int SERIALIZE_TRANSACTION_NO_WITNESS = 0x40000000;
-
-// Add ADDRV2_FORMAT to the version so that the CNetAddr
-// serialize method produces an address in v2 format.
-s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
-
-// Add ADDRV2_FORMAT to the version so that the CNetAddr
-// unserialize method expects an address in v2 format.
-s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
-```
 ### BIP 339
 * [WTXID-based transaction relay](https://github.com/bitcoin/bips/blob/master/bip-0339.mediawiki)
 * Created: 2020-02-03 
@@ -234,7 +207,7 @@ s.SetVersion(s.GetVersion() | ADDRV2_FORMAT);
 There are three distinct techniques in the above designs.
 
 ### Negotiated Version
-The handshake consists of the initial send of the `version` message followed by the `verack` message. Once a peer has sendt its version and received a acknowledgement it may start communicating at the negotiated level. There are two distinct treatments of the version value above:
+The handshake consists of the initial send of the `version` message followed by the `verack` message. Once a peer has sent its version and received a acknowledgement it may start communicating at the negotiated level. There are two distinct treatments of the version value above:
 
 1. Claim a version increment.
 2. Claim an unused bit of the version as a flag.
