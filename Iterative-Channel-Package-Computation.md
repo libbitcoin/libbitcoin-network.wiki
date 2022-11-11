@@ -1,11 +1,11 @@
 ## Motivation
 
 Nodes set fee rate restrictions as a mechanism to limit the size of their memory pools.
-The variability of these restrictions may prevent the propegation of transactions to miners which would accept these lesser fees.
+The variability of these restrictions may prevent the propagation of transactions to miners which would accept these lesser fees.
 Packaging related transactions which together satisfy the restriction would allow the potential to overcome network bottlenecks.
-However, redundant signalling of transactions may lead to a waste of bandwidth.
+However, redundant signaling of transactions may lead to a waste of bandwidth.
 It is thus desirable to customize packages between peers to minimize such waste.
-The following proposes a mechanism of dynamically packaging related transactions in such a way that the fee rate would be acceptable to a receiving node and thus further the propegation of transactions with minimal data redundancy.
+The following proposes a mechanism of dynamically packaging related transactions in such a way that the fee rate would be acceptable to a receiving node and thus further the propagation of transactions with minimal data redundancy.
 
 ## Computation from Canonical Transaction
 
