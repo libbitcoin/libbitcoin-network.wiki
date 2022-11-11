@@ -28,8 +28,8 @@ Package(t, c):
     Let f be the cumulative fee, initially zero.
     Let b be the cumulative bytes, initially zero.
     Let s be the cumulative sigops, initially zero.
-    Let Visited_{t,c}(t_{v}) provide an indicator that a transaction has been traversed,
-        initially all false.
+    Let Visited_{t,c}(t_{v}) provide an indicator that a transaction has been
+        traversed, initially all false.
     try
         Visit(t, t, c, &f, &b, &s, &P_{t,c})
     catch IMPOSSIBLE_PACKAGE
