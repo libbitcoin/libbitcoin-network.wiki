@@ -28,7 +28,8 @@ Package(t, c):
     Let f be the cumulative fee, initially zero.
     Let b be the cumulative bytes, initially zero.
     Let s be the cumulative sigops, initially zero.
-    Let Visited_{t,c}(t_{v}) provide an indicator that a transaction has been traversed, initially all false.
+    Let Visited_{t,c}(t_{v}) provide an indicator that a transaction has been traversed,
+        initially all false.
     try
         Visit(t, t, c, &f, &b, &s, &P_{t,c})
     catch IMPOSSIBLE_PACKAGE
@@ -47,7 +48,8 @@ Visit(t_{origin}, t_{current}, c, f, b, s, P_{t_{origin},c}):
     Visited_{t_{origin},c}(t_{current}) = true
 
     for each transaction input t_{input} of t_{current}
-        if !Visited_{t_{origin},c}(t_{input}) && !Known_{c}(t_{input}) && !Confirmed(t_{input})
+        if (!Visited_{t_{origin},c}(t_{input}) && !Known_{c}(t_{input}) &&
+            !Confirmed(t_{input}))
             Visit(t_{origin}, t_{input}, c, f, b, s, P_{t_{origin},c})
 ```
 
